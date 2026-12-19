@@ -154,7 +154,7 @@ h2 {
 /* Project title and caption above its photos */
 .proj-head { display: block; text-decoration: none; margin-bottom: 14px; }
 .proj-head h3 { font-size: 1.125rem; font-weight: 600; }
-.proj-head p { font-size: 0.875rem; color: var(--muted); }
+.proj-head p { font-size: 0.875rem; color: var(--muted); text-wrap: balance; }
 .proj-head:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
 
 /* Project pages */
