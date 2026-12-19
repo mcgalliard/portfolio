@@ -110,12 +110,10 @@ h2 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
-  counter-reset: tile;
 }
 
 .tile {
   position: relative;
-  counter-increment: tile;
   aspect-ratio: 1;
   border: 1px solid var(--line);
   padding: 14px;
@@ -124,14 +122,6 @@ h2 {
   justify-content: flex-end;
   text-decoration: none;
   transition: border-color 0.15s, transform 0.15s;
-}
-.tile::before {
-  content: counter(tile, decimal-leading-zero);
-  position: absolute;
-  top: 14px; left: 14px;
-  font-family: var(--mono);
-  font-size: 0.6875rem;
-  color: var(--muted);
 }
 .tile:hover { border-color: var(--fg); transform: translateY(-2px); }
 
@@ -149,7 +139,6 @@ h2 {
   position: absolute; inset: 0;
   background: linear-gradient(transparent 55%, rgba(0,0,0,0.7));
 }
-.tile.has-img::before { color: #fff; z-index: 1; opacity: 0.8; }
 .tile.has-img .tile-title, .tile.has-img .tile-desc { position: relative; z-index: 1; color: #fff; padding: 0 14px; }
 .tile.has-img .tile-desc { padding-bottom: 14px; opacity: 0.8; }
 
@@ -157,13 +146,16 @@ h2 {
 .grid { grid-template-columns: repeat(6, 1fr); }
 .grid .tile { grid-column: span 3; aspect-ratio: 2 / 1; }
 .tile.featured { grid-column: span 4; aspect-ratio: 1; }
-.tile.featured-video { grid-column: span 2; aspect-ratio: auto; counter-increment: none; }
-.tile.featured-video::before { content: none; }
+.tile.featured-video { grid-column: span 2; aspect-ratio: auto; }
 .tile.featured-video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .tile.featured-video::after { content: none; }
-.tile.featured .tile-title { font-size: 1.125rem; padding: 0 20px; }
-.tile.featured .tile-desc { font-size: 0.8125rem; padding: 0 20px 20px; }
-.tile.featured::before { top: 20px; left: 20px; }
+.tile.featured::after { content: none; }
+
+/* Project title and caption above its photos */
+.proj-head { display: block; text-decoration: none; margin-bottom: 14px; }
+.proj-head h3 { font-size: 1.125rem; font-weight: 600; }
+.proj-head p { font-size: 0.875rem; color: var(--muted); }
+.proj-head:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
 
 /* Project pages */
 .back { font-size: 0.8125rem; color: var(--muted); text-decoration: none; display: inline-block; margin-bottom: 16px; }
@@ -172,7 +164,7 @@ h2 {
 .body { max-width: 68ch; margin-bottom: 20px; }
 
 .split { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; }
-.split p { max-width: 62ch; margin-bottom: 12px; }
+.split p { max-width: 62ch; margin-bottom: 14px; font-size: 1.125rem; line-height: 1.65; }
 .facts { display: grid; gap: 14px; align-content: start; }
 .facts dt { font-family: var(--mono); font-size: 0.6875rem; color: var(--muted); }
 .facts dd { font-size: 0.875rem; }
@@ -206,21 +198,12 @@ section:has(> .photos:only-child) { margin-bottom: 28px; }
 @media (max-width: 720px) {
   main { padding-top: 40px; }
   .split { grid-template-columns: 1fr; gap: 24px; }
-  /* Photo rows become swipeable strips, with the next photo peeking in */
-  .photos {
-    display: flex;
-    gap: 10px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    margin-inline: calc(-1 * var(--pad));
-    padding-inline: var(--pad);
-    scroll-padding-inline: var(--pad);
-    scrollbar-width: none;
-  }
-  .photos::-webkit-scrollbar { display: none; }
-  .photos figure { flex: 0 0 78%; scroll-snap-align: start; }
-  .photos .wide { flex-basis: 90%; }
-  .photos img, .photos video { height: 420px; }
+  /* Phones: photos stack one after another, full width and uncropped */
+  .photos { grid-template-columns: 1fr; gap: 20px; }
+  .photos .wide { grid-column: auto; }
+  .photos img { height: auto; }
+  .photos video { height: auto; max-height: 75vh; }
+  .split p { font-size: 1.0625rem; }
 
   .skills { grid-template-columns: 1fr; gap: 14px; }
   .rows li { grid-template-columns: 20px 1fr auto; gap: 4px 12px; }
@@ -228,13 +211,7 @@ section:has(> .photos:only-child) { margin-bottom: 28px; }
 
   .grid { gap: 10px; }
   .grid .tile { grid-column: span 3; aspect-ratio: 1; }
-  /* Phones: title sits under the photo so it never covers the car */
-  .tile.featured { grid-column: span 6; aspect-ratio: auto; display: block; overflow: visible; }
-  .tile.featured img { position: static; aspect-ratio: 4 / 5; height: auto; }
-  .tile.featured:hover img { transform: none; }
-  .tile.featured::before, .tile.featured::after { content: none; }
-  .tile.featured .tile-title { display: block; font-size: 1.0625rem; color: var(--fg); padding: 10px 0 0; }
-  .tile.featured .tile-desc { display: block; color: var(--muted); opacity: 1; padding: 2px 0 12px; }
+  .tile.featured { grid-column: span 6; aspect-ratio: 4 / 5; }
   /* The car crosses the middle of the frame, so a short wide crop keeps it in view */
   .tile.featured-video { grid-column: span 6; aspect-ratio: 16 / 10; }
   .tile.featured-video video { object-position: 50% 52%; }
