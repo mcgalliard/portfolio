@@ -4,70 +4,63 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chris McGalliard — Embedded Software Engineer</title>
-  <meta name="description" content="Embedded software engineer: firmware, drivers and hardware bring-up.">
+  <meta name="description" content="Embedded software engineer: firmware and drivers for automotive SoCs, vehicle ECUs and custom PCBAs.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main>
     <header>
-      <h1>Chris McGalliard</h1>
-      <p class="role">Embedded Software Engineer</p>
-      <p class="intro">Firmware, drivers and board bring-up, from the register map to the product.</p>
+      <div>
+        <h1>Chris McGalliard</h1>
+        <p class="role">Embedded Software Engineer</p>
+        <p class="now">Physical AI @ Applied Intuition · Sunnyvale, CA</p>
+      </div>
       <nav>
         <a href="https://github.com/mcgalliard">GitHub</a>
-        <a href="#">LinkedIn</a>
-        <a href="mailto:you@example.com">Email</a>
-        <a href="#">Résumé</a>
+        <a href="https://www.linkedin.com/in/christopher-mcgalliard/">LinkedIn</a>
+        <a href="resume.pdf" target="_blank" rel="noopener">Resume</a>
       </nav>
     </header>
 
     <section>
-      <h2>Skills</h2>
-      <dl class="skills">
-        <dt>Languages</dt>
-        <dd>C, C++, Python, Assembly (ARM)</dd>
-        <dt>Platforms</dt>
-        <dd>ARM Cortex-M, STM32, RP2040, ESP32</dd>
-        <dt>Firmware</dt>
-        <dd>Bare metal, FreeRTOS, HAL/LL, bootloaders, low-power design</dd>
-        <dt>Interfaces</dt>
-        <dd>UART, SPI, I²C, CAN, USB, ADC/DAC, DMA</dd>
-        <dt>Hardware</dt>
-        <dd>KiCad, schematic review, board bring-up, oscilloscope, logic analyzer</dd>
-        <dt>Tooling</dt>
-        <dd>GCC, CMake, GDB, OpenOCD, Git, CI, unit testing on host</dd>
-      </dl>
+      <h2>Experience</h2>
+      <ul class="rows">
+        <li><a class="co" href="https://www.applied.co" target="_blank" rel="noopener"><img src="logos/applied.png" alt=""><b>Applied Intuition</b></a><span class="what">Software Engineer, SoC Firmware</span><span class="when">Aug 2026 – Present</span></li>
+        <li><a class="co" href="https://www.spacex.com" target="_blank" rel="noopener"><img src="logos/spacex.png" alt=""><b>SpaceX</b></a><span class="what">Engineering Intern, Falcon 9 Subassemblies Integration and Test</span><span class="when">Summer 2025</span></li>
+        <li><a class="co" href="https://www.garmin.com" target="_blank" rel="noopener"><picture class="wordmark"><source srcset="logos/garmin-wordmark-dark.svg" media="(prefers-color-scheme: dark)"><img src="logos/garmin-wordmark.svg" alt="Garmin"></picture></a><span class="what">Embedded Software Engineering Intern, Aviation Radar</span><span class="when">Summer 2024</span></li>
+        <li><a class="co" href="https://www.tesla.com" target="_blank" rel="noopener"><img src="logos/tesla.png" alt=""><b>Tesla</b></a><span class="what">Vehicle Software Intern, Chassis Controls and Steering Firmware</span><span class="when">Fall 2023</span></li>
+        <li><a class="co" href="https://www.econtrols.com" target="_blank" rel="noopener"><img src="logos/econtrols.png" alt=""><b>EControls</b></a><span class="what">Embedded Software Engineering Intern</span><span class="when">Summer 2023</span></li>
+      </ul>
     </section>
 
     <section>
       <h2>Projects</h2>
       <div class="grid">
-        <!-- Copy a block per project. Replace the href, title and description. -->
-        <a class="tile" href="#">
-          <span class="tile-title">Project 01</span>
-          <span class="tile-desc">Description</span>
-        </a>
-        <a class="tile" href="#">
-          <span class="tile-title">Project 02</span>
-          <span class="tile-desc">Description</span>
-        </a>
-        <a class="tile" href="#">
-          <span class="tile-title">Project 03</span>
-          <span class="tile-desc">Description</span>
-        </a>
-        <a class="tile" href="#">
-          <span class="tile-title">Project 04</span>
-          <span class="tile-desc">Description</span>
-        </a>
-        <a class="tile" href="#">
-          <span class="tile-title">Project 05</span>
-          <span class="tile-desc">Description</span>
-        </a>
-        <a class="tile" href="#">
-          <span class="tile-title">Project 06</span>
-          <span class="tile-desc">Description</span>
-        </a>
+        <!-- The featured project is a big photo plus a video. For a new project add:
+             <a class="tile" href="projects/NAME/index.html"><span class="tile-title">Title</span><span class="tile-desc">Description</span></a> -->
+        <a class="tile has-img featured" href="projects/per/index.html"><img src="projects/per/img/track-feature.jpg" srcset="projects/per/img/track-feature-sm.jpg 640w, projects/per/img/track-feature.jpg 1400w, projects/per/img/track-full.jpg 1800w" sizes="(max-width: 720px) 100vw, 610px" alt=""><span class="tile-title">Student-Built Electric Race Car</span><span class="tile-desc">Purdue Electric Racing · Firmware and electronics for a 600 V Formula SAE EV</span></a>
+        <a class="tile has-img featured-video" href="projects/per/index.html" aria-label="Student-Built Electric Race Car, on track"><video src="projects/per/img/on-track.mp4" poster="projects/per/img/on-track.jpg" autoplay muted loop playsinline></video></a>
       </div>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <ul class="rows">
+        <li><a class="co" href="https://www.purdue.edu" target="_blank" rel="noopener"><img src="logos/purdue.png" alt=""><b>Purdue University</b></a><span class="what">B.S. Computer Science</span><span class="when">2022 – 2026</span></li>
+        <li><a class="co" href="https://purdueelectricracing.tech" target="_blank" rel="noopener"><img src="logos/purdue.png" alt=""><b>Purdue Electric Racing</b></a><span class="what">Chief Engineer (Electronics) and Software Lead</span><span class="when">2022 – 2026</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <dl class="skills">
+        <div><dt>Languages</dt><dd>C, C++, Python</dd></div>
+        <div><dt>Embedded</dt><dd>RTOS, Arm Cortex-M/R, multicore SoCs, STM32</dd></div>
+        <div><dt>Protocols &amp; Peripherals</dt><dd>CAN, LIN, Ethernet, UART, SPI, GPIO, ADC/DAC, DMA, timers, RTC, flash</dd></div>
+        <div><dt>Testing</dt><dd>HIL, CI/CD, unit testing</dd></div>
+        <div><dt>AI</dt><dd>AI agents across the whole embedded loop: writing, flashing and testing firmware on real hardware. MCP servers.</dd></div>
+        <div><dt>Hardware &amp; Tools</dt><dd>KiCad/Altium, TRACE32, J-Link, CMake, Bazel, Git, Linux</dd></div>
+      </dl>
     </section>
 
     <footer>© 2026 Chris McGalliard</footer>
