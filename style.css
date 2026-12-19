@@ -228,10 +228,13 @@ section:has(> .photos:only-child) { margin-bottom: 28px; }
 
   .grid { gap: 10px; }
   .grid .tile { grid-column: span 3; aspect-ratio: 1; }
-  .tile.featured { grid-column: span 6; aspect-ratio: 4 / 5; }
-  .tile.featured::before { content: none; }
-  .tile.featured .tile-title { font-size: 1.0625rem; padding: 0 16px; }
-  .tile.featured .tile-desc { padding: 2px 16px 16px; }
+  /* Phones: title sits under the photo so it never covers the car */
+  .tile.featured { grid-column: span 6; aspect-ratio: auto; display: block; overflow: visible; }
+  .tile.featured img { position: static; aspect-ratio: 4 / 5; height: auto; }
+  .tile.featured:hover img { transform: none; }
+  .tile.featured::before, .tile.featured::after { content: none; }
+  .tile.featured .tile-title { display: block; font-size: 1.0625rem; color: var(--fg); padding: 10px 0 0; }
+  .tile.featured .tile-desc { display: block; color: var(--muted); opacity: 1; padding: 2px 0 12px; }
   /* The car crosses the middle of the frame, so a short wide crop keeps it in view */
   .tile.featured-video { grid-column: span 6; aspect-ratio: 16 / 10; }
   .tile.featured-video video { object-position: 50% 52%; }
