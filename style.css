@@ -206,15 +206,39 @@ section:has(> .photos:only-child) { margin-bottom: 28px; }
 @media (max-width: 720px) {
   main { padding-top: 40px; }
   .split { grid-template-columns: 1fr; gap: 24px; }
-  .photos { grid-template-columns: repeat(2, 1fr); }
-  .photos img, .photos video { height: 260px; }
-  .skills { grid-template-columns: repeat(2, 1fr); }
+  /* Photo rows become swipeable strips, with the next photo peeking in */
+  .photos {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-inline: calc(-1 * var(--pad));
+    padding-inline: var(--pad);
+    scroll-padding-inline: var(--pad);
+    scrollbar-width: none;
+  }
+  .photos::-webkit-scrollbar { display: none; }
+  .photos figure { flex: 0 0 78%; scroll-snap-align: start; }
+  .photos .wide { flex-basis: 90%; }
+  .photos img, .photos video { height: 420px; }
+
+  .skills { grid-template-columns: 1fr; gap: 14px; }
   .rows li { grid-template-columns: 20px 1fr auto; gap: 4px 12px; }
   .rows .what { grid-column: 2 / -1; grid-row: 2; }
+
+  .grid { gap: 10px; }
   .grid .tile { grid-column: span 3; aspect-ratio: 1; }
-  .tile.featured { grid-column: span 6; aspect-ratio: 4 / 3; }
-  .tile.featured-video { grid-column: span 6; aspect-ratio: 4 / 5; }
+  .tile.featured { grid-column: span 6; aspect-ratio: 4 / 5; }
+  .tile.featured::before { content: none; }
+  .tile.featured .tile-title { font-size: 1.0625rem; padding: 0 16px; }
+  .tile.featured .tile-desc { padding: 2px 16px 16px; }
+  /* The car crosses the middle of the frame, so a short wide crop keeps it in view */
+  .tile.featured-video { grid-column: span 6; aspect-ratio: 16 / 10; }
+  .tile.featured-video video { object-position: 50% 52%; }
 }
+
+.role a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.nowrap { white-space: nowrap; }
 
 .tile-title { font-size: 0.875rem; font-weight: 500; }
 .tile-desc { font-size: 0.75rem; color: var(--muted); }
